@@ -1,0 +1,121 @@
+{
+  "likely_approve": {
+    "applicant_id": "APP-0001",
+    "recommendation": "Refer",
+    "risk_rating": "low",
+    "policy_checks": [
+      {
+        "rule": "KYC Requirements",
+        "result": "Pass"
+      },
+      {
+        "rule": "Prohibited Loan Purposes",
+        "result": "Pass"
+      },
+      {
+        "rule": "AML Red Flags",
+        "result": "Pass"
+      },
+      {
+        "rule": "DTI Threshold",
+        "result": "Pass"
+      },
+      {
+        "rule": "Minimum Income Requirement",
+        "result": "Refer"
+      },
+      {
+        "rule": "Credit Score Band Permissibility",
+        "result": "Pass"
+      },
+      {
+        "rule": "Term Length",
+        "result": "Pass"
+      }
+    ],
+    "reasons": "The application meets most policy requirements including credit risk, DTI, and term limits. It is referred because the policy handbook strictly outlines Personal Loan criteria, and the internal team needs to confirm applicability to the requested auto loan purpose and verify income requirements against the tiered structure.",
+    "requires_human_review": true
+  },
+  "likely_refer": {
+    "applicant_id": "APP-0002",
+    "recommendation": "Refer",
+    "risk_rating": "low",
+    "policy_checks": [
+      {
+        "rule": "KYC Document Requirement (Section 5)",
+        "result": "PASS"
+      },
+      {
+        "rule": "Prohibited Loan Purposes (Section 7)",
+        "result": "PASS"
+      },
+      {
+        "rule": "AML Red Flags - Large Debt-Consolidation Amount (Section 6)",
+        "result": "FAIL"
+      },
+      {
+        "rule": "AML Red Flags - Multiple Recent Applications (Section 6)",
+        "result": "PASS"
+      },
+      {
+        "rule": "AML Red Flags - Undocumented Source of Funds (Section 6)",
+        "result": "PASS"
+      },
+      {
+        "rule": "DTI Threshold (Debt-to-Income Ratio Thresholds)",
+        "result": "PASS"
+      },
+      {
+        "rule": "Minimum Income Requirement (Minimum Annual Income Requirements)",
+        "result": "PASS"
+      },
+      {
+        "rule": "Credit Score Band Eligibility (Loan Amount Limits by Credit Score Band)",
+        "result": "PASS"
+      },
+      {
+        "rule": "Loan Term Limits (Loan Term Limits)",
+        "result": "PASS"
+      }
+    ],
+    "reasons": "While the applicant has a low risk profile with excellent credit and a strong debt-to-income ratio of 18.4%, the application must be referred for mandatory compliance review. The requested loan amount of $45,000 for debt consolidation triggers a compliance red flag under Section 6 of the policy, which mandates human escalation for debt-consolidation amounts exceeding $40,000.",
+    "requires_human_review": true
+  },
+  "likely_decline": {
+    "applicant_id": "APP-0003",
+    "recommendation": "Decline",
+    "risk_rating": "high",
+    "policy_checks": [
+      {
+        "rule": "KYC Document Requirement",
+        "result": "Pass"
+      },
+      {
+        "rule": "Prohibited Loan Purposes",
+        "result": "Fail"
+      },
+      {
+        "rule": "AML Red Flags",
+        "result": "Pass"
+      },
+      {
+        "rule": "Debt-to-Income (DTI) Threshold",
+        "result": "Pass"
+      },
+      {
+        "rule": "Minimum Income Requirement",
+        "result": "Pass"
+      },
+      {
+        "rule": "Credit Score Band Eligibility",
+        "result": "Pass"
+      },
+      {
+        "rule": "Loan Term Limit",
+        "result": "Pass"
+      }
+    ],
+    "reasons": "While the applicant meets all financial and credit metrics (DTI, income, credit band, and term limits), the application is declined because the loan purpose is 'gambling,' which is an explicitly prohibited use of funds under company policy. This violation of hard compliance rules necessitates a mandatory escalation and an outright denial.",
+    "requires_human_review": true
+  }
+}

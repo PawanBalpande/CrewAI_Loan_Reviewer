@@ -1,0 +1,71 @@
+intake_task:
+  description: >
+    Review the application {application} for completeness. Check that
+    applicant_id, name, annual_income, employment_status,
+    monthly_debt_payments, requested_amount, loan_purpose, term_months,
+    credit_score_band, and kyc_documents_provided are all present and of
+    a sensible type/value. List anything missing or suspicious.
+  expected_output: >
+    A short list of any missing or inconsistent fields, or "Application
+    is complete" if none are found.
+  agent: intake_agent
+
+credit_risk_task:
+  description: >
+    Using the DTI Calculator tool, compute the debt-to-income ratio for
+    {application} (monthly_debt_payments plus an estimated payment for
+    requested_amount over term_months, divided by monthly income from
+    annual_income). Assign a risk rating of low, medium, or high with
+    reasons, referencing the computed DTI and the credit_score_band.
+  expected_output: >
+    The computed DTI percentage, a risk rating (low/medium/high), and
+    2-3 sentences of reasoning.
+  agent: credit_analyst
+
+compliance_task:
+  description: >
+    Using the Lending Policy Search tool, screen {application} against
+    the KYC document requirement, prohibited loan purposes, and AML red
+    flags (large debt-consolidation amounts, undocumented source of
+    funds, multiple recent applications). State clearly whether any hard
+    compliance rule is triggered and requires mandatory escalation.
+  expected_output: >
+    A pass/fail statement for each compliance rule checked, and whether
+    mandatory human escalation is required, with the specific policy
+    section cited.
+  agent: kyc_compliance_agent
+
+policy_research_task:
+  description: >
+    Using the Lending Policy Search tool, retrieve the specific policy
+    rules that apply to {application}: the DTI threshold for its
+    employment/credit situation, the minimum income requirement for its
+    requested_amount, whether its credit_score_band permits this loan
+    amount, and whether its term_months is within limits.
+  expected_output: >
+    A list of the specific applicable policy rules, each with a
+    pass/fail/refer result for this application, citing the policy
+    section number.
+  agent: policy_researcher
+
+decision_task:
+  description: >
+    Using the intake check, credit risk assessment, compliance
+    screening, and policy research findings, produce a final structured
+    recommendation for {application}. If any hard compliance rule from
+    the compliance screening was triggered, the recommendation must be
+    "Decline" or "Refer" (never "Approve"), and requires_human_review
+    must be true. Do not include any protected attributes (age, gender,
+    ethnicity, or postcode-as-proxy) as a decision factor even if present
+    in surrounding context.
+  expected_output: >
+    A structured recommendation with applicant_id, recommendation
+    (Approve/Refer/Decline), risk_rating, a list of policy_checks (each
+    with rule and result), a short reasons string, and
+    requires_human_review (always true).
+  agent: decision_recommender
+  context:
+    - intake_task
+    - credit_risk_task
+    - compliance_task
+    - policy_research_task
